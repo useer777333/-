@@ -1,0 +1,853 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0f0f0f;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+}
+
+/* Header & Navigation */
+header {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    position: relative;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 1.5rem;
+    color: #ffcc70;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 0 ;
+    padding: 0 20px;
+}
+.logo {
+    color: #ffcc70;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 2%;
+    
+}
+
+nav button {
+    margin: 5px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #ffcc70;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background 0.3s, color 0.3s ease-in-out, transform 0.2s ease;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+nav button:hover {
+    color: #ff5733;
+    transform: scale(1.1);
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.hamburger div {
+    width: 25px;
+    height: 3px;
+    background-color: #ffcc70;
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+section {
+    display: none;
+    padding: 20px 0;
+}
+
+section.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Sacred Geometry Background */
+.sacred-bg {
+  
+ position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="50" y="50" font-family="Arial" font-size="40" text-anchor="middle" fill="%23d4af37" opacity="0.1">🕉</text></svg>');
+    background-size: 100px 100px;
+    z-index: -1;
+}
+
+/* Home Section */
+.home-header {
+    text-align: center;
+    padding: 2rem 0;
+    position: relative;
+}
+
+.lotus {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23FF9933" d="M50,20 C60,10 70,10 80,20 C90,30 90,40 80,50 C70,60 60,60 50,50 C40,60 30,60 20,50 C10,40 10,30 20,20 C30,10 40,10 50,20 Z"/></svg>');
+    background-size: contain;
+    animation: pulse 4s infinite alternate, rotate 20s linear infinite;
+    
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.quote-box {
+    background: linear-gradient(135deg, #ff5733, #ffcc00);
+    margin: 20px auto;
+    padding: 20px;
+    width: 80%;
+    border-radius: 10px;
+    text-align: left;
+    transition: transform 0.3s ease-in-out;
+    color: #000;
+}
+
+.quote-box:hover {
+    transform: scale(1.05);
+}
+
+.counter-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: linear-gradient(45deg, #ff5733, #ffcc00);
+    color: black;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 50px;
+    box-shadow: 0px 4px 15px rgba(255, 87, 51, 0.4);
+    transition: transform 0.7s ease, background 0.7s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.counter-btn:hover {
+    transform: scale(1.1);
+    background: linear-gradient(45deg, #ffcc00, #ff5733);
+}
+
+.counter-btn.reset {
+    background: linear-gradient(45deg, #ff5733, #ffcc00);
+}
+
+/* Aarti Section */
+#aarti audio {
+
+    margin: 20px 0;
+}
+/* Removes the default outline */
+button:focus {
+  outline: none; 
+}
+
+/* For mobile highlights in browsers Chrome */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Japa Counter Section */
+#japa {
+    text-align: center;
+}
+
+#japaCount {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffcc70;
+}
+
+/* Mantra Reminder Section */
+#mantra {
+    text-align: center;
+}
+
+#mantraSelect,
+#reminderTime {
+    width: 100%;
+    max-width: 300px;
+    padding: 10px;
+    margin: 10px 0;
+    background: #1a1a1a;
+    border: 1px solid #ff5733;
+    color: white;
+    border-radius: 5px;
+}
+
+#reminderMessage {
+    margin-top: 15px;
+    color: #ffcc70;
+}
+
+/* Images Section */
+#images {
+    text-align: center;
+}
+
+#images img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    margin: 5px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+#images img:hover {
+    transform: scale(1.05);
+}
+
+/* Virtual Temple Section */
+#temple {
+    text-align: center;
+}
+
+#lord-img {
+    max-width: 100%;
+    height: auto;
+    max-height: 300px;
+    border-radius: 10px;
+    margin: 15px 0;
+    display: none;
+}
+
+.butt {
+    margin: 10px;
+    padding: 12px;
+    background: linear-gradient(45deg, #ff5733, #ffcc00);
+    color: black;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.butt:hover {
+    transform: scale(1.1);
+}
+
+.butt img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+/* Footer */
+footer {
+    background: #111;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: white;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        align-items: center;
+        display: none;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .quote-box {
+        width: 95%;
+    }
+
+    #images img {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+.toggle .line1 {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.toggle .line2 {
+    opacity: 0;
+}
+
+.toggle .line3 {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', 'Noto Sans Devanagari', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0f0f0f;
+    color: #fff;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1,
+h2,
+h3 {
+    color: #ffcc70;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Mantras Section */
+.mantra-section {
+    margin: 40px 0;
+}
+
+.mantra-box {
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 800px;
+    box-shadow: 0 5px 15px rgba(255, 153, 51, 0.3);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.mantra-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 153, 51, 0.5);
+}
+
+.mantra-text {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #ffcc70;
+    margin-bottom: 1rem;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+.play-mantra {
+    background: linear-gradient(45deg, #ff5733, #ffcc00);
+    color: black;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0px 4px 15px rgba(255, 87, 51, 0.4);
+    margin: 10px;
+}
+
+.play-mantra:hover {
+    transform: scale(1.05);
+    background: linear-gradient(45deg, #ffcc00, #ff5733);
+}
+
+/* Techniques Section */
+.techniques-section {
+    margin: 40px 0;
+}
+
+.technique-card {
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    border-left: 4px solid #ff5733;
+}
+
+.technique-card h3 {
+    color: #ff5733;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.technique-card ol {
+    padding-left: 20px;
+}
+
+.technique-card li {
+    margin-bottom: 10px;
+}
+
+/* Timeline Section */
+.timeline-section {
+    margin: 40px 0;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    width: 3px;
+    background: linear-gradient(to bottom, #ff5733, #ffcc00);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1.5px;
+}
+
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+    box-sizing: border-box;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #0f0f0f;
+    border: 3px solid #ff5733;
+    border-radius: 50%;
+    top: 15px;
+    z-index: 1;
+}
+
+.left {
+    left: 0;
+    text-align: right;
+}
+
+.right {
+    left: 50%;
+    text-align: left;
+}
+
+.left::after {
+    right: -13px;
+}
+
+.right::after {
+    left: -13px;
+}
+
+.timeline-content {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+}
+
+@media screen and (max-width: 768px) {
+    .timeline::before {
+        left: 31px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+
+    .timeline-item::after {
+        left: 18px;
+    }
+
+    .left,
+    .right {
+        left: 0;
+        text-align: left;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Hide the nav menu by default on mobile */
+
+nav {
+    display: none;
+    color: black;
+}
+
+/* Show the nav menu when active (clicked) */
+nav.active {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    position: absolute;
+    top: 60px;
+    left: 0;
+    padding: 10px 0;
+    z-index: 999;
+}
+
+/* Desktop menu - always visible */
+@media screen and (min-width: 769px) {
+    nav {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        background: transparent;
+        width: auto;
+        padding: 0;
+    }
+
+    .hamburger {
+        display: none;
+    }
+}
+   .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background: linear-gradient(to bottom, #ff5733, #ffcc00);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1.5px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #0f0f0f;
+            border: 3px solid #ff5733;
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+            text-align: right;
+        }
+
+        .right {
+            left: 50%;
+            text-align: left;
+        }
+
+        .left::after {
+            right: -13px;
+        }
+
+        .right::after {
+            left: -13px;
+        }
+
+        .teaching-card {
+            perspective: 1000px;
+            width: 300px;
+            height: 400px;
+            margin: 1rem;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .teaching-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(255, 153, 51, 0.3);
+        }
+
+        .card-front {
+            background-color: #1a1a1a;
+            color: #ffcc70;
+            border: 1px solid #ff5733;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #ff5733, #ffcc00);
+            color: #0f0f0f;
+            transform: rotateY(180deg);
+        }
+
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 18px;
+            }
+            
+            .left, .right {
+                left: 0;
+                text-align: left;
+            }
+        }
+
+
+
+
+
+
+        
+
+        .smoke-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .smoke {
+            position: absolute;
+            width: 8px;
+            height: 150px;
+            background: linear-gradient(to top,
+                    transparent,
+                    rgba(255, 255, 255, 0.5) 10%,
+                    rgba(255, 255, 255, 0.9) 30%,
+                    rgba(255, 255, 255, 0.6) 60%,
+                    transparent 100%);
+            border-radius: 50% 50% 20% 20%;
+            filter: blur(10px);
+            bottom: 22%;
+            opacity: 0;
+            animation: rise 7s ease-out forwards;
+            mix-blend-mode: screen;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            70% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-150vh) scale(2) rotate(5deg);
+                opacity: 0;
+            }
+        }
+
+        .sticks-container {
+            position: fixed;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            width: 0;
+            height: 0;
+        }
+
+        .incense-stick {
+            position: fixed;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom,
+                    #080808 0%,
+                    #0e0d0d 80%,
+                    #d2b48c 90%,
+                    #c58b1f 100%);
+            border-radius: 2px;
+            box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            bottom: 100%;
+            left: 50%;
+            transform-origin:bottom center;
+        }
+
+        /* Individual stick angles */
+        .stick1 {
+            transform: rotate(-9deg);
+        }
+
+        .stick2 {
+            transform: rotate(-6deg);
+        }
+
+        .stick3 {
+            transform: rotate(-3deg);
+        }
+
+        .stick4 {
+            transform: rotate(0deg);
+        }
+
+        .stick5 {
+            transform: rotate(3deg);
+        }
+
+        .stick6 {
+            transform: rotate(6deg);
+        }
+
+        .stick7 {
+            transform: rotate(9deg);
+        }
+
+        .incense-tip {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: #ff6600;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s;
+            box-shadow: 0 0 10px 3px rgba(255, 100, 0, 0.7);
+            filter: blur(1px);
+            z-index: 11;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(-3px);
+        }
+
+        .glowing {
+            opacity: 1;
+            animation: pull 1s infinite alternate;
+        }
+
+        @keyframes pull {
+            from {
+                box-shadow: 0 0 5px 2px rgba(255, 100, 0, 0.5);
+            }
+
+            to {
+                box-shadow: 0 0 15px 5px rgba(255, 100, 0, 0.9);
+            }
+        }
