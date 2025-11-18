@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhakti Marga - The Path of Devotion</title>
+  <link rel="icon" type="image/x-icon" href="favicion.png">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+Devanagari&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+
+<style>
+    :root {
+        --saffron: #FF9933;
+        --deep-orange: #E67E22;
+        --gold: #FFD700;
+        --dark-brown: #4A3F35;
+        --light-beige: #F9F7F1;
+        --white: #FFFFFF;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    .container {
+        text-align: center;
+        padding: 2rem;
+        max-width: 500px;
+        width: 90%;
+    }
+
+    h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 5vw, 3rem);
+        margin-bottom: 1.5rem;
+        color: var(--deep-orange);
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        position: relative;
+        display: inline-block;
+    }
+
+    h1::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: var(--gold);
+        border-radius: 3px;
+    }
+
+    .progress-ring {
+        position: relative;
+        width: min(70vw, 300px);
+        height: min(70vw, 300px);
+        margin: 2rem auto;
+        filter: drop-shadow(var(--shadow));
+    }
+
+    svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .progress-ring__circle {
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+        transition: stroke-dashoffset 0.7s cubic-bezier(0.65, 0, 0.35, 1), stroke 0.5s ease;
+    }
+
+    .progress-ring__background {
+        stroke: rgba(230, 201, 166, 0.3);
+        stroke-width: 12;
+        fill: transparent;
+    }
+
+    .progress-ring__progress {
+        stroke: url(#gradient);
+        stroke-width: 12;
+        fill: transparent;
+        stroke-linecap: round;
+    }
+
+    .progress-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: clamp(1.2rem, 4vw, 1.8rem);
+        font-weight: 600;
+        color: var(--dark-brown);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .progress-text small {
+        font-size: 0.7em;
+        opacity: 0.8;
+        margin-top: 0.3rem;
+    }
+
+    .controls {
+        margin-top: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .goal-container {
+        display: flex;
+        align-items: center;
+        background: var(--white);
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        box-shadow: var(--shadow);
+    }
+
+    .goal-container label {
+        margin-right: 0.5rem;
+        font-weight: 600;
+        color: var(--deep-orange);
+    }
+
+    input.goal-input {
+        padding: 0.5rem;
+        font-size: 1rem;
+        width: 60px;
+        text-align: center;
+        border: 2px solid rgba(230, 201, 166, 0.5);
+        border-radius: 8px;
+        background: var(--light-beige);
+        color: var(--dark-brown);
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    input.goal-input:focus {
+        outline: none;
+        border-color: var(--deep-orange);
+        box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.2);
+    }
+
+    .button-group {
+        display: flex;
+        gap: 0.8rem;
+    }
+
+    .button2 {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+   .button2::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 5px;
+        height: 5px;
+        background: rgba(255, 255, 255, 0.5);
+        opacity: 0;
+        border-radius: 100%;
+        transform: scale(1, 1) translate(-50%);
+        transform-origin: 50% 50%;
+    }
+
+   .button2:focus:not(:active)::after {
+        animation: ripple 0.6s ease-out;
+    }
+
+    @keyframes ripple {
+        0% {
+            transform: scale(0, 0);
+            opacity: 0.5;
+        }
+        100% {
+            transform: scale(20, 20);
+            opacity: 0;
+        }
+    }
+
+    #increment {
+        background: linear-gradient(135deg, var(--deep-orange), var(--saffron));
+        min-width: 100px;
+    }
+
+    #increment:hover {
+        background: linear-gradient(135deg, #d35400, #e67e22);
+        transform: translateY(-2px);
+    }
+
+    #increment:active {
+        transform: translateY(1px);
+    }
+
+    #reset {
+        background: linear-gradient(135deg, #6D5D4B, #4A3F35);
+    }
+
+    #reset:hover {
+        background: linear-gradient(135deg, #5A4A39, #3A2F25);
+        transform: translateY(-2px);
+    }
+
+    #reset:active {
+        transform: translateY(1px);
+    }
+
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(74, 63, 53, 0.9);
+        z-index: 100;
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 0.4s ease;
+    }
+
+    .modal-content {
+        background: var(--light-beige);
+        padding: 2rem;
+        border-radius: 16px;
+        text-align: center;
+        max-width: 90%;
+        width: 400px;
+        animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        border: 2px solid var(--gold);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .modal-content::before {
+        content: "ॐ";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 120px;
+        opacity: 0.1;
+        z-index: 0;
+    }
+
+    .modal-content h2 {
+        font-family: 'Playfair Display', serif;
+        color: var(--deep-orange);
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 1;
+        font-size: 1.8rem;
+    }
+
+    .modal-content p {
+        margin-bottom: 1.5rem;
+        position: relative;
+        z-index: 1;
+        line-height: 1.6;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+    @keyframes popIn {
+        from {transform: scale(0.8) translateY(20px);}
+        to {transform: scale(1) translateY(0);}
+    }
+
+    .close-modal {
+        padding: 0.8rem 1.8rem;
+        background: linear-gradient(135deg, var(--deep-orange), var(--saffron));
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+    }
+
+    .close-modal:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+    }
+
+    .close-modal:active {
+        transform: translateY(1px);
+    }
+
+    /* Particles */
+    .particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .particle {
+        position: absolute;
+        background: var(--gold);
+        border-radius: 50%;
+        opacity: 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 500px) {
+        .controls {
+            flex-direction: column;
+        }
+        
+        .goal-container {
+            margin-bottom: 1rem;
+        }
+    }
+
+    /* Vibration animation */
+    @keyframes vibrate {
+        0% { transform: translate(0); }
+        20% { transform: translate(-2px, 2px); }
+        40% { transform: translate(-2px, -2px); }
+        60% { transform: translate(2px, 2px); }
+        80% { transform: translate(2px, -2px); }
+        100% { transform: translate(0); }
+    }
+
+    .vibrate {
+        animation: vibrate 0.3s linear;
+    }
+
+</style>
+</head>
+
+<body>
+  <div class="sacred-bg"></div>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo">🕉️ Bhakti Marga</div>
+
+
+ <div class="hamburger" onclick="toggleMenu()">
+        <div class="line1"></div>
+        <div class="line2"></div>
+        <div class="line3"></div>
+    </div>
+    
+    <!-- Navigation Menu (Hidden by default on mobile) -->
+    <nav id="navMenu">
+        <button onclick="showSection('home')">Home</button>
+        <button onclick="showSection('aarti')">Daily Aarti</button>
+        <button onclick="showSection('gita')">Bhagavad Gita</button>
+        <button onclick="showSection('japa')">Japa Counter</button>
+        <button onclick="showSection('mantra')">Mantra Reminder</button>
+        <button onclick="showSection('quotes')">Daily Quote</button>
+        <button onclick="showSection('temple')">Virtual Temple</button>
+        <button onclick="showSection('images')">Images</button>
+    </nav>
+
+
+
+</div>
+
+
+  </header>
+
+  <main>
+    <!-- Home Section -->
+    <section id="home" class="active">
+      <div class="home-header">
+        <div class="lotus"></div>
+        <h1 class="animate__animated animate__fadeIn">BHAKTI MARGA</h1>
+        <p class="animate__animated animate__fadeIn animate__delay-1s">THE PATH OF DIVINE DEVOTION</p>
+      </div>
+
+      <div class="quote-box animate__animated animate__fadeInUp">
+        <p>"The devotees of the Lord are released from all kinds of sins because they eat food which is offered first
+          for sacrifice. Others, who prepare food for personal sense enjoyment, verily eat only sin."</p>
+        <p>- Bhagavad Gita 3.13</p>
+      </div>
+      <div style="text-align: center; margin-top: 30px;">
+        <button class="butt" onclick="showSection('mantras')">
+          <i class="fas fa-om"></i> Begin Chanting
+        </button>
+        <button class="butt" onclick="showSection('teachings')">
+          <i class="fas fa-book"></i> Study Teachings
+        </button>
+       
+      </div>
+    </section>
+
+
+    <!-- Teachings Section -->
+    <section id="teachings">
+      <h2 style="text-align: center; margin-bottom: 2rem;">Sacred Teachings</h2>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: center;">
+         <div class="teaching-card">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3>Learn From Mahadev</h3>
+              <p>The Path of moksh</p>
+              <div style="font-size: 3rem;">🔱</div>
+            </div>
+            <div class="card-back">
+              <p>" Embrace change with detachment, balance extremes, seek inner stillness, transform suffering into wisdom, and dance through life's cycles with mindful simplicity and fearless grace." - Prashant</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="teaching-card">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3>Karma Yog</h3>
+              <p>The Path of Selfless Action</p>
+              <div style="font-size: 3rem;">🕉️</div>
+            </div>
+            <div class="card-back">
+              <p>"Perform your duty equipoised, O Arjuna, abandoning all attachment to success or failure." - Bhagavad
+                Gita 2.48</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="teaching-card">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3>Bhakti Yog</h3>
+              <p>The Path of Loving Devotion</p>
+              <div style="font-size: 3rem;">❤️</div>
+            </div>
+            <div class="card-back">
+              <p>"Always think of Me, become My devotee, worship Me and offer your homage unto Me. Thus you will come to
+                Me without fail." - Bhagavad Gita 18.65</p>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="teaching-card">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3>Jnana Yog</h3>
+              <p>The Path of Wisdom</p>
+              <div style="font-size: 3rem;">🕯️</div>
+            </div>
+            <div class="card-back">
+              <p>"The humble sages, by virtue of true knowledge, see with equal vision a learned brahmana, a cow, an
+                elephant, a dog and a dog-eater." - Bhagavad Gita 5.18</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item left animate__animated animate__fadeInLeft">
+          <div class="timeline-content">
+            <h3>Beginning the Journey</h3>
+            <p>First steps on the path of devotion, learning to offer all actions to the Divine.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item right animate__animated animate__fadeInRight">
+          <div class="timeline-content">
+            <h3>Sacred Study</h3>
+            <p>Immersion in the Bhagavad Gita and other sacred texts that illuminate the way.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item left animate__animated animate__fadeInLeft">
+          <div class="timeline-content">
+            <h3>Daily Sadhana</h3>
+            <p>Establishing a regular practice of meditation, prayer, and service.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item right animate__animated animate__fadeInRight">
+          <div class="timeline-content">
+            <h3>Selfless Service</h3>
+            <p>Seeing the Divine in all beings and serving without expectation.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 30px;">
+        <button class="butt" onclick="showSection('home')">
+          <i class="fas fa-home"></i> Return Home
+        </button>
+      </div>
+    </section>
+
+    <!-- Aarti Section -->
+    <section id="aarti">
+      <h2>🕉 Daily Aarti</h2>
+      <p><strong id="aartiTitle">Shri Hanuman Aarti:</strong></p>
+      <audio id="aartiAudio" controls>
+        <source id="aartiSource" src="hanumanji.mp3" type="audio/mp3">
+      </audio>
+      <button class="counter-btn" onclick="nextAarti()">Next Aarti</button>
+    </section>
+
+    <!-- Gita Section -->
+    <section id="gita">
+      <h2>📖 Bhagavad Gita - Daily Shloka</h2>
+      <div class="quote-box" id="gitaShloka"></div>
+      <button class="counter-btn" onclick="generateGita()">New Shloka</button>
+    </section>
+
+    <!-- Japa Section -->
+    <section id="japa">
+      <div class="container">
+    <h1>📿Japa Mala Counter</h1>
+
+    <div class="progress-ring">
+        <svg viewBox="0 0 200 200">
+            <defs>
+                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FF9933" />
+                    <stop offset="50%" stop-color="#FFD700" />
+                    <stop offset="100%" stop-color="#E67E22" />
+                </linearGradient>
+            </defs>
+            <circle class="progress-ring__background" cx="100" cy="100" r="90"></circle>
+            <circle class="progress-ring__progress" cx="100" cy="100" r="90"></circle>
+        </svg>
+        <div class="progress-text">
+            <span id="count">0</span>/<span id="goal-display">0</span>
+            <small>mantras chanted</small>
+        </div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="controls">
+        <div class="goal-container">
+            <label for="goal">Target:</label>
+            <input type="number" id="goal" class="goal-input" min="1" value="108" placeholder="Goal" />
+        </div>
+        <div class="button-group">
+            <button id="increment" class="button2">+1</button>
+            <button id="reset" class="button2">Reset</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="completionModal">
+    <div class="modal-content">
+        <h2>🙏 Goal Achieved!</h2>
+        <p style="color: rgba(245, 60, 27, 0.904);">Your spiritual practice is bearing fruit. May your devotion continue to blossom.</p>
+        <button class="close-modal" id="closeModal">Continue</button>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const circle = document.querySelector('.progress-ring__progress');
+    const countDisplay = document.getElementById('count');
+    const goalDisplay = document.getElementById('goal-display');
+    const incrementBtn = document.getElementById('increment');
+    const resetBtn = document.getElementById('reset');
+    const goalInput = document.getElementById('goal');
+    const completionModal = document.getElementById('completionModal');
+    const closeModalBtn = document.getElementById('closeModal');
+    const bellSound = document.getElementById('bell');
+    const clickSound = document.getElementById('click');
+    const particlesContainer = document.getElementById('particles');
+
+    const radius = 90;
+    const circumference = 2 * Math.PI * radius;
+    circle.style.strokeDasharray = circumference;
+
+    // Initialize with saved values or defaults
+    let currentProgress = parseInt(localStorage.getItem('japaCount')) || 0;
+    let goal = parseInt(localStorage.getItem('japaGoal')) || parseInt(goalInput.value) || 108;
+
+    goalInput.value = goal;
+    updateProgress();
+    updateDisplay();
+
+    // Goal input handler
+    goalInput.addEventListener('change', function() {
+        clickSound.play();
+        goal = parseInt(this.value) || 1;
+        if (goal < 1) goal = 1;
+        if (goal > 999) goal = 999;
+        this.value = goal;
+        localStorage.setItem('japaGoal', goal);
+        resetProgress();
+    });
+
+    // Increment button handler
+    incrementBtn.addEventListener('click', function() {
+        clickSound.currentTime = 0;
+        clickSound.play();
+        
+        if (currentProgress < goal) {
+            currentProgress++;
+            localStorage.setItem('japaCount', currentProgress);
+            updateProgress();
+            updateDisplay();
+            createParticles();
+            
+            if (currentProgress === goal) {
+                bellSound.currentTime = 0;
+                bellSound.play();
+                setTimeout(() => {
+                    completionModal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                }, 500);
+            }
+        } else {
+            // Add vibration effect when trying to go beyond goal
+            incrementBtn.classList.add('vibrate');
+            setTimeout(() => incrementBtn.classList.remove('vibrate'), 300);
+        }
+    });
+
+    // Reset button handler
+    resetBtn.addEventListener('click', function() {
+        clickSound.currentTime = 0;
+        clickSound.play();
+        resetProgress();
+    });
+
+    // Close modal handler
+    closeModalBtn.addEventListener('click', function() {
+        clickSound.currentTime = 0;
+        clickSound.play();
+        completionModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    });
+
+    // Update progress ring
+    function updateProgress() {
+        const offset = circumference - (currentProgress / goal) * circumference;
+        circle.style.strokeDashoffset = offset;
+    }
+
+    // Update text display
+    function updateDisplay() {
+        countDisplay.textContent = currentProgress;
+        goalDisplay.textContent = goal;
+    }
+
+    // Reset progress
+    function resetProgress() {
+        currentProgress = 0;
+        localStorage.setItem('japaCount', 0);
+        updateProgress();
+        updateDisplay();
+    }
+
+    // Create celebration particles
+    function createParticles() {
+        if ( currentProgress === goal) {
+            const particleCount = 15;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random properties
+                const size = Math.random() * 8 + 4;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const duration = Math.random() * 2 + 1;
+                const delay = Math.random() * 0.5;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animation = `float ${duration}s ease-out ${delay}s forwards`;
+                
+                particlesContainer.appendChild(particle);
+                
+                // Remove particle after animation
+                setTimeout(() => {
+                    particle.remove();
+                }, (duration + delay) * 1000);
+            }
+        }
+    }
+
+    // Add floating animation for particles
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(${Math.random() > 0.5 ? '-' : ''}${Math.random() * 50 + 20}px, -${Math.random() * 100 + 50}px);
+                opacity: 0;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+});
+</script>
+<audio id="bell" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" preload="auto"></audio>
+<audio id="click" src="https://www.soundjay.com/buttons/sounds/button-09.mp3" preload="auto"></audio>
+
+    </section>
+
+    <!-- Mantra Section -->
+    <section id="mantra">
+      <h2>🔔 Mantra Reminder</h2>
+      <p>Select your mantra:</p>
+      <select id="mantraselect">
+        <option value="Om Namah Shivaya">Om Namah Shivaya</option>
+        <option value="Gayatri Mantra">Gayatri Mantra</option>
+        <option value="Mahamrityunjaya Mantra">Mahamrityunjaya Mantra</option>
+      </select>
+      <p>Set Reminder (in seconds):</p>
+      <input type="number" id="reminderTime" value="10" min="5">
+      <button class="counter-btn" onclick="setReminder()">Set Reminder</button>
+      <p id="reminderMessage"></p>
+    </section>
+
+    <!-- Images Section -->
+    <section id="images">
+      <h2>Image Collection</h2>
+      <img src="pic1.jpg">
+      <img src="download.jpg">
+      <img src="download1.jpg">
+      <img src="images.jpg">
+      <img src="images1.jpg">
+      <img src="images2.jpg">
+      <img src="images3.jpg">
+      <img src="images4.jpg">
+      <img src="images5.jpg">
+      <img src="images6.jpg">
+      <img src="images7.jpg">
+      <img src="images8.jpg">
+      <img src="images9.jpg">
+      <img src="images10.jpg">
+    </section>
+
+    <!-- Quotes Section -->
+    <section id="quotes">
+      <h2>🌟 Daily Hindu Quote</h2>
+      <div class="quote-box" id="dailyQuote"></div>
+      <button class="counter-btn" onclick="generateQuote()">New Quote</button>
+    </section>
+
+    <!-- Virtual Temple Section -->
+    <section id="temple">
+      <h2>🛕 Virtual Temple</h2>
+      <h3>Input the image:</h3>
+      <center> <input type="file" accept="image/*" onchange="loadImage(event, 'lord-img')">
+        <img id="lord-img" alt="Lord Image"><br>
+      </center> <button onclick="playBell()" class="butt"><img src="ghanti.jpg"></button>
+      <audio id="myAudio" src="belll.mp3"></audio>
+
+
+  <button id="incenseButton" class="butt"><img src="agarbatti.jpg"></button>
+<div class="sticks-container">
+        <!-- 7 Incense Sticks -->
+        <div class="incense-stick stick1">
+            <div class="incense-tip"></div>
+        </div>
+        <div class="incense-stick stick2">
+            <div class="incense-tip"></div>
+        </div>
+        <div class="incense-stick stick3">
+            <div class="incense-tip"></div>
+        </div>
+        <div class="incense-stick stick4">
+            <div class="incense-tip"></div>
+        </div>
+        <div class="incense-stick stick5">
+            <div class="incense-tip"></div>
+        </div>
+        <div class="incense-stick stick6">
+            <div class="incense-tip"></div>
+        </div>
+        <div class="incense-stick stick7">
+            <div class="incense-tip"></div>
+        </div>
+    </div>
+
+    <div class="smoke-container" id="smokeContainer"></div>
+    
+
+
+
+      <button onclick="playShankha()" class="butt"><img src="shankha.jpg"></button>
+      <audio id="maudio" src="shankha.mp3"></audio>
+    </section>
+
+
+
+    <section class="mantras" id="mantras">
+
+
+
+
+      <div class="mantra-box animate__animated animate__fadeInUp">
+        <div class="mantra-text">
+          ॐ नमः शिवाय
+
+        </div>
+        <p>Om Namah Shivayaa</p>
+        <button onclick="playmantra1()" class="butt">Chant</button>
+      </div>
+      <audio id="madio" src="mantra1.mp3"></audio>
+
+
+
+
+      <div class="mantra-box animate__animated animate__fadeInUp">
+        <div class="mantra-text">
+          ॐ नमो भगवते वासुदेवाय
+        </div>
+        <p>Om Namo Bhagavate Vasudevaya</p><button onclick="playmantra2()" class="butt">Chant</button>
+      </div>
+
+      <audio id="adio" src="mantra2.mp3"></audio>
+      <div class="mantra-box animate__animated animate__fadeInUp">
+        <div class="mantra-text">
+          हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे
+          हरे राम हरे राम राम राम हरे हरे
+
+        </div>
+        <p>Hare Krishna Hare Krishna Krishna Krishna Hare Hare
+          Hare Rama Hare Rama Rama Rama Hare Hare</p>
+
+        <button onclick="playmantra3()" class="butt">Chant</button>
+      </div>
+      <audio id="dio" src="mantra3.mp3"></audio>
+  <div style="text-align: center; margin-top: 30px;">
+        <button class="butt" onclick="showSection('home')">
+          <i class="fas fa-home"></i> Return Home
+        </button>
+      </div>
+    </section>
+
+    <script> // Store all audio elements in an array
+      const audioElements = [
+        document.getElementById("madio"),
+        document.getElementById("adio"),
+        document.getElementById("dio")
+      ];
+
+      function stopAllAudio() {
+        // Pause all audio elements
+        audioElements.forEach(audio => {
+          audio.pause();
+          audio.currentTime = 0; // Optional: reset to start
+        });
+      }
+
+      function playmantra1() {
+        stopAllAudio();
+        document.getElementById("madio").play();
+      }
+
+      function playmantra2() {
+        stopAllAudio();
+        document.getElementById("adio").play();
+      }
+
+      function playmantra3() {
+        stopAllAudio();
+        document.getElementById("dio").play();
+      }
+    </script>
+
+  </main>
+
+  <footer>
+    <p>© <span id="current-year"></span> Bhaktimarga - The Path of Devotion by Prashant(Rudravan)</p>
+  </footer>
+
+  <script>
+    // Current year for footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Show selected section and hide others
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+
+      // Close mobile menu if open
+      if (window.innerWidth <= 768) {
+        document.getElementById('navMenu').classList.remove('active');
+        document.querySelector('.hamburger').classList.remove('toggle');
+      }
+    }
+    
+
+    // Toggle mobile menu
+  function toggleMenu() {
+    const navMenu = document.getElementById('navMenu');
+    const hamburger = document.querySelector('.hamburger');
+    
+    navMenu.classList.toggle('active');
+    hamburger.classList.toggle('toggle');
+}
+
+// Close menu when clicking outside (optional)
+document.addEventListener('click', (e) => {
+    const navMenu = document.getElementById('navMenu');
+    const hamburger = document.querySelector('.hamburger');
+    
+    // If clicked outside the menu and hamburger, close the menu
+    if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+        navMenu.classList.remove('active');
+        hamburger.classList.remove('toggle');
+    }
+});
+
+    // AARTI SECTION LOGIC
+    const aartis = [
+      { title: "Shree Hanuman Aarti", src: "hanumanji.mp3" },
+      { title: "Durga mata Aarti", src: "durgamata.mp3" },
+      { title: "Shiva tandav stortam", src: "shivatandav.mp3" },
+      { title: "Devbhoomi", src: "devbhomi.mp3" },
+      { title: "Jay Kal Mahakal", src: "jaikalmahakal.mp3" },
+      { title: "Maha Mritunjaya Mantra-108 times", src: "mahamrityunjayamantra.mp3" },
+      { title: "Manjil kedarnath", src: "manjilkedarnath.mp3" },
+      { title: "Shiva Aarti", src: "shivaji.mp3" },
+      { title: "Lakshmi mata Aarti", src: "lakshmimata.mp3" },
+      { title: "Shree Ganesh Aarti", src: "ganeshji.mp3" },
+      { title: "Namo Namo Shankhara", src: "namonamoshankhara.mp3" },
+      { title: "Vidhwanskaari", src: "Vidhwanskaari.mp3" },
+      { title: "Om jaya Jagadish hare", src: "omjayajgadishare.mp3" },      
+      { title: "Saraswati mata Aarti", src: "saraswatimata.mp3" }
+    ];
+    let currentAarti = 0;
+
+    function updateAarti() {
+      const aarti = aartis[currentAarti];
+      document.getElementById('aartiTitle').textContent = aarti.title;
+      const audio = document.getElementById('aartiAudio');
+      const source = document.getElementById('aartiSource');
+      source.src = aarti.src;
+      audio.load();
+      audio.play();
+
+      currentAarti = (currentAarti + 1) % aartis.length;
+    }
+
+    function nextAarti() {
+      currentAarti = (currentAarti + 1) % aartis.length;
+      document.getElementById('aartiTitle').textContent = aartis[currentAarti].title;
+      document.getElementById('aartiSource').src = aartis[currentAarti].src;
+      document.getElementById('aartiAudio').load();
+      document.getElementById('aartiAudio').play();
+    }
+
+    // Switch to next Aarti when current ends
+    document.getElementById('aartiAudio').addEventListener('ended', () => {
+      updateAarti();
+    });
+
+    // GITA SHLOKA SECTION
+    const gitaShlokas = [
+      {
+        sanskrit: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।",
+        translation: "You have the right to perform your duty, but not to the fruits thereof."
+      },
+      {
+        sanskrit: "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय ।",
+        translation: "Be steadfast in Yog, O Arjuna. Perform your duty and abandon all attachment to success or failure."
+      },
+      {
+        sanskrit: "आ नो भद्राः क्रतवो यन्तु विश्वतः ।",
+        translation: "Let noble thoughts come to us from every side."
+      },
+      {
+        sanskrit: "असतो मा सद्गमय तमसो मा ज्योतिर्गमय मृत्योर्मा अमृतं गमय ।",
+        translation: "Lead me from the unreal to the real, from darkness to light, from death to immortality."
+      },
+      {
+        sanskrit: "वसुधैव कुटुम्बकम् ।",
+        translation: "The world is one family."
+      },
+      {
+        sanskrit: "सत्यं एव जयते नानृतं ।",
+        translation: "Truth alone triumphs; not falsehood."
+      },
+      {
+        sanskrit: "श्रेयो हि ज्ञात्वा विपरीतम् ।",
+        translation: "It is better to know the path of goodness and avoid its opposite."
+      },
+      {
+        sanskrit: "मा मनः श्लथं भवतु ।",
+        translation: "Let the mind not become dull or lazy."
+      },
+      {
+        sanskrit: "योग: कर्मसु कौशलम् ।",
+        translation: "Yog is excellence in action."
+      },
+      {
+        sanskrit: "दीर्घशून्यसहस्रप्रज्ञा ।",
+        translation: "He whose wisdom endures through the void and thousands of years."
+      },
+      {
+        sanskrit: "धर्मे चरति प्रतिपन्नं धर्मपथि तत्र गतः।",
+        translation: "One who has taken refuge in the path of dharma and walks on it will surely reach his destination."
+      },
+      {
+        sanskrit: "उत्तिष्ठ जग्रत प्राप्य वरान्निबोधत।",
+        translation: "Arise! Awake! And learn by approaching the great ones."
+      },
+      {
+        sanskrit: "आत्मविश्वासो निष्ठा सत्त्वस्थो नियंत्रणं च।",
+        translation: "Self-confidence, steadfastness, purity of being, and self-control are essential."
+      },
+      {
+        sanskrit: "दुःखेष्वनुद्विग्ना हृदा समत्वं योग उच्यते।",
+        translation: "Yog is equanimity of mind in the face of sorrow."
+      },
+      {
+        sanskrit: "विद्याधनं सर्वधनप्रधानम्।",
+        translation: "The wealth of knowledge is the foremost of all wealth."
+      },
+      {
+        sanskrit: "सहजं सौम्यं भृशं विद्याद्भवति धीरो नृपैः।",
+        translation: "One who is naturally gentle and peaceful is truly wise even among kings."
+      },
+      {
+        sanskrit: "उत्साहवदवसरा न विपरीतो गुणैः साथी।",
+        translation: "An idle person is never a worthy companion to the energetic."
+      },
+      {
+        sanskrit: "यदा संहरते चायं कूर्मोऽङ्गानीव सर्वशः।",
+        translation: "Just like a tortoise withdraws its limbs, one withdraws the senses from objects."
+      },
+      {
+        sanskrit: "न स्पृशत्यन्मे धेनुरार्यामप्सु सारं यथा।",
+        translation: "Just as the holy cow does not touch the water, so the pure one is unaffected by worldly things."
+      },
+      {
+        sanskrit: "प्रयत्नेनैव वर्धन्ते तत्र विद्या राजसुना इव।",
+        translation: "Knowledge grows only through effort, just as a king’s power grows by exertion."
+      },
+      {
+        sanskrit: "न जायते म्रियते वा कदाचि न्नायं भूत्वा भविता वा न भूयः ।",
+        translation: "The soul is unborn, eternal, ever-existing, undying, and primeval."
+      },
+      {
+        sanskrit: "यः पश्यति सर्वत्र समं पुरुषं सर्वभूतस्थितं ।",
+        translation: "He who sees Me everywhere and sees everything in Me, I am not lost to him, nor is he lost to Me."
+      },
+      {
+        sanskrit: "समोऽहं सर्वभूतेषु न मे द्वेष्योऽस्ति न प्रियः।",
+        translation: "I am the same to all beings; neither a dislikable nor a loved one."
+      },
+      {
+        sanskrit: "आहंकारं बलं दम्भं कामं क्रोधं च संस्तरे ।",
+        translation: "Ego, strength, pride, desire, and anger are born of attachment."
+      },
+      {
+        sanskrit: "श्रेयान्कर्मणः ज्ञानं तेजस्तथा मनोऽभ्यागतः।",
+        translation: "Better is knowledge than practice; better is meditation than knowledge."
+      },
+      {
+        sanskrit: "महाभूतानि हि संसर्गः प्रकृतिवशादुत्पद्यते ।",
+        translation: "Contact with the elements of nature arises from the power of Prakriti."
+      },
+      {
+        sanskrit: "क्षुद्रं हि हृदि विक्रमः पुरुषेणाप्युदारात्मना ।",
+        translation: "Indeed, even the soul of a great man can be small through lack of generosity."
+      },
+      {
+        sanskrit: "उभयोरपि विचक्षणः कृत्स्नस्यापि प्रविभाग्यतः।",
+        translation: "The wise distinguish even a small portion that declines from total destruction."
+      },
+      {
+        sanskrit: "वित्तं प्रकृतिकृतं पुण्यं प्रकृतिं च जातागतम् ।",
+        translation: "Wealth is born of nature, is virtuous, and was here from times immemorial."
+      },
+      {
+        sanskrit: "न हि कश्चित्क्षणमपि जातु तिष्ठत्यकर्मकृत् ।",
+        translation: "No one can remain even for a moment without action."
+      },
+      {
+        sanskrit: "विविक्तसेवी लघुकेशी गुणवानपिवृत्तबुद्धिः ।",
+        translation: "One who lives in solitude, whose senses are subdued and intent on virtue, has a mind that rarely strays."
+      },
+      {
+        sanskrit: "शान्तिश्चैव परमो धर्मः सुखमीश्च विविक्तसेविता ।",
+        translation: "Serenity is the highest dharma, and peaceful solitude is the supreme happiness."
+      },
+      {
+        sanskrit: "मन एव मनुष्याणां कारणं बन्धमोक्षयोः ।",
+        translation: "Mind alone is the cause of bondage and liberation for humans."
+      },
+      {
+        sanskrit: "न द्वेष्टि न प्रियं मन्यते मधुरं तु यत्क्षणम् ।",
+        translation: "He neither dislikes nor considers anything dear, just detached for a moment."
+      },
+      {
+        sanskrit: "शतश्चित्रतरश्चात्मानं रुचयतोऽलक्षितं तु यः ।",
+        translation: "He who delights in himself after experiencing diverse joys is truly introspective."
+      },
+      {
+        sanskrit: "अहिंसा परमो धर्मः धर्म हिंसा तथैव च ।",
+        translation: "Non-violence is the supreme religion, and violence of religion is the same."
+      },
+      {
+        sanskrit: "उद्योगिनं पुरुषसिंहमुपैति लक्ष्मीः।",
+        translation: "Fortune comes to the brave, effortful man like to the lion-man."
+      },
+      {
+        sanskrit: "प्राप्य शुभां लाभधां यशसो न चान्यन्दैः सहिता।",
+        translation: "Having obtained prosperity, gain, and fame, one should not associate with the ignorant."
+      },
+      {
+        sanskrit: "सर्वार्थसिद्धिं प्रोक्ष्यामि पूर्णमधिगम्य च।",
+        translation: "I will teach you the means to achieve all objectives and attain perfection."
+      },
+      {
+        sanskrit: "कालेनात्मनि तत्सुखं न लभ्यते विपरीतम्।",
+        translation: "Without the right timing, one does not attain happiness inwardly, even in reverse."
+      },
+      {
+        sanskrit: "अपि स्वर्णमयी लङ्का न मे लक्ष्मणरोचते ।",
+        translation: "Even if Lanka were made of gold, it would not appeal to me, O Lakshmana."
+      },
+      {
+        sanskrit: "तस्मात्सर्वेषु कालेषु मामनुस्मर युध्य च ।",
+        translation: "Therefore, at all times, remember Me and fight."
+      },
+      {
+        sanskrit: "वहन्ति पितरः शुचयः स्त्रिया अप्यभिष्वज्यते यो ।",
+        translation: "The sacrifices carried out by pious fathers and consecrated by women sustain the world."
+      },
+      {
+        sanskrit: "यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः ।",
+        translation: "Wherever there is Krishna, the Lord of Yog, and wherever there is Arjuna, the supreme archer."
+      },
+      {
+        sanskrit: "न कोऽहं कार्यमृषिभिरप्स्वगुः प्रपद्यते ।",
+        translation: "I am not to be approached through the Vedas, sacrifices, or austerities."
+      },
+      {
+        sanskrit: "धैर्यं सर्वत्र साधनं तस्य नास्ति पूर्णतः कामः ।",
+        translation: "Patience is the means to accomplish everything; without it, desire is not fulfilled."
+      },
+      {
+        sanskrit: "हीनधैर्यं महाबाहो दम्भाच्च हठं तथा ।",
+        translation: "Without courage, O mighty-armed one, all efforts become mere vanity and obstinacy."
+      },
+      {
+        sanskrit: "यथा दीपो निवातस्थो नेङ्गते स ततोऽपि ।",
+        translation: "As a lamp in a windless place does not flicker."
+      },
+      {
+        sanskrit: "स्वनया प्रकृत्या तु यः संकल्पेन धार्यते ।",
+        translation: "By his own nature and resolve, one holds his mind firmly."
+      },
+      {
+        sanskrit: "समः शत्रौ च मित्रे च तथा मानापमानयोः ।",
+        translation: "Be equal in happiness and distress, in friend and foe, in honor and disgrace."
+      },
+      {
+        sanskrit: "यदा पश्यतो न पश्यति दुःखं सुखं चानुभवेत् ।",
+        translation: "When one sees, but perceives neither sorrow nor pleasure."
+      },
+      {
+        sanskrit: "वृष्णेन्द्र हृदयकम्पार्थे वशीभूतो हि राघवः ।",
+        translation: "O Raghava, the conqueror of the mighty, your heart trembles for the sake of the Vrishnis."
+      },
+      {
+        sanskrit: "कर्मणो ह्यपि बोझमित्यभिधीयते पुरुषैः ।",
+        translation: "Indeed, even duty is referred to as a burden by men."
+      },
+      {
+        sanskrit: "वाणीं विजनन्मे नमाम्यविद्वस्य पौरुषम् ।",
+        translation: "I salute the speech which is devoid of arrogance but full of wisdom."
+      },
+      {
+        sanskrit: "शुचिर्वचनमभयकर्त्तव्यं भो ज्ञानिनाम् ।",
+        translation: "Pure speech that instills fearlessness is befitting the wise."
+      },
+      {
+        sanskrit: "समत्वं योग उच्यते दृढेनाभिनिवेशेन च ।",
+        translation: "Equanimity is called Yog, supported by firm focus."
+      },
+      {
+        sanskrit: "नातिदुःखं नातिसुखं मृदु मध्यं ततोऽभ्यसेत् ।",
+        translation: "Neither too much sorrow nor too much joy; practice moderation."
+      },
+      {
+        sanskrit: "आत्मनस्तु कर्ममुख्यो बुद्धौ लब्धेऽनन्यमेतत् ।",
+        translation: "Attachment to action is removed when one attains supreme wisdom."
+      },
+      {
+        sanskrit: "हिते चापरिग्रहे च तत्त्वतः सुखं स्थितः भवेत् ।",
+        translation: "Truly, one established in truth feels joy both in giving and in receiving."
+      },
+      {
+        sanskrit: "न हि संविदे किंचन पश्यति लोको न ह्वस्मिन्क्षणे ।",
+        translation: "In true consciousness, the world is not seen even for a moment."
+      },
+      {
+        sanskrit: "अस्माकं धर्मपरायणानां न हि कश्चनतिशयं किंचिदस्ति ।",
+        translation: "For those devoted to duty, there is no excess or deficiency."
+      },
+      {
+        sanskrit: "सर्वत्र सम दर्शितव्यं यो धीः सा मूर्तिदर्शनी ।",
+        translation: "The enlightened one whose vision is everywhere sees the divine in all."
+      },
+      {
+        sanskrit: "उपेंद्र यथा समुद्रं सागरं गतमुप्दा जलम् ।",
+        translation: "Just as all rivers flow into the ocean, countless desires enter the mind."
+      },
+      {
+        sanskrit: "न समं द्वैतं समं चेतसा पुरुषस्य भवेत् ।",
+        translation: "The mind that sees duality and non-duality as equal is truly composed."
+      },
+      {
+        sanskrit: "यथा हन्ति यथा चेष्टते न तथान्यथा कथम् ।",
+        translation: "As one kills or acts, so one also reaps; nothing else."
+      },
+      {
+        sanskrit: "वीर्यवन्तो हि साधकाः स्मृत्वा स्म ता न संशयम् ।",
+        translation: "Those strong in spirit achieve their aim without doubt."
+      },
+      {
+        sanskrit: "मातुर्मा हितां वचो मा पातु शत्रव:।",
+        translation: "May my mother's words be auspicious; may they not harm enemies."
+      },
+      {
+        sanskrit: "इहैव तैर्गुणैर्बुद्धिर्बुद्धिमत्तमा भवेत् ।",
+        translation: "Here, one becomes supremely intelligent through the qualities of the self."
+      },
+      {
+        sanskrit: "योगज्ञो बन्धमोचनो विविक्तसेवी गुणवान् ।",
+        translation: "One versed in Yog, who is detached yet virtuous, is freed from bondage."
+      },
+      {
+        sanskrit: "उद्भिद्य रूपं बहुभिः प्रमाणं तस्याचलः।",
+        translation: "Discerned through many forms and measures, yet unshakable is the soul."
+      },
+      {
+        sanskrit: "दुःखेषु चानुद्विग्नोऽभ्यस्तो मित्राणि विनीयते।",
+        translation: "In suffering, a mind unperturbed treats friends as dear."
+      },
+      {
+        sanskrit: "युक्ताहारविहारस्य युक्तचेष्टस्य कर्मसु ।",
+        translation: "For one regulated in eating, recreation, and activity—Yog comes through balance."
+      },
+      {
+        sanskrit: "प्रशान्तात्मा विगतो भयः सर्वार्थेषु चापराधिकः ।",
+        translation: "A peaceful mind is free from fear and wrongdoing in all things."
+      },
+      {
+        sanskrit: "यां हि न व्यथयन्त्येते पुरुषं पुरुषर्षभ ।",
+        translation: "One who is not disturbed by these (pleasures/pains), O best among men."
+      },
+      {
+        sanskrit: "तं बुद्धिमतो जाग्रदधाति यं सोऽवतिष्ठति प्रतिनिधाय ।",
+        translation: "The intelligent one awakens and establishes the self in abiding steadiness."
+      },
+      {
+        sanskrit: "साहसं त्यक्त्वा मोक्षः सर्वार्थसिद्ध्यैव च ।",
+        translation: "By giving up effort, one achieves liberation and fulfillment of all aims."
+      },
+      {
+        sanskrit: "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते ।",
+        translation: "In this world, nothing is as purifying as knowledge."
+      },
+      {
+        sanskrit: "विद्यां चाविद्यां च यस्तद्वेदोभयंसहितम् ।",
+        translation: "One who knows both knowledge and ignorance together crosses death through ignorance and enters immortality through knowledge."
+      },
+      {
+        sanskrit: "त्रिषु लोकेषु कौन्तेय दुर्लभं येन मुह्यति ।",
+        translation: "O son of Kunti, that which bewilders the three worlds is rare and trembles."
+      },
+      {
+        sanskrit: "श्रुत्वा कुरु संस्कृत्य यतो धर्मपरायणः ।",
+        translation: "Hearing this, engage in your righteous duty."
+      },
+      {
+        sanskrit: "जो नरः कार्यं कुर्यात्कर्मणि प्रियमुपाविश्य।",
+        translation: "A man who finds joy in performing his duty."
+      },
+      {
+        sanskrit: "नास्ति बुद्धिर्जनोंां मध्ये तुमुलाव्यथोऽमयोऽत्र कयोर्हि ।",
+        translation: "Among men there is no wisdom, no deception, as turbulent emotions rage here."
+      },
+      {
+        sanskrit: "प्रकृतिं पुरुषं चैव विद्धि प्रवृत्ते–निवृत्तौ ।",
+        translation: "Know that both Prakriti and Purusha are active and inactive."
+      },
+      {
+        sanskrit: "नियतं कुरु कर्म त्वं कर्म ज्यायो ह्यकर्मणः ।",
+        translation: "Perform your duty consistently; action is better than inaction."
+      },
+      {
+        sanskrit: "वृत्तीनि च पिबन्ति ये तेषां समाः संयमे ।",
+        translation: "Those whose mental activities are tamed by restraint truly enjoy peace."
+      },
+      {
+        sanskrit: "उत्सीदन्ति बहुधा तान्यन्ये दृष्ट्वा स्वनुक्षणम् ।",
+        translation: "Many minds are overwhelmed seeing others' misfortunes instantly."
+      },
+      {
+        sanskrit: "शरीरयोगमात्मन्येन चिरोधयतो विभो।",
+        translation: "Master whose self-controls the body's Yog by oneself."
+      },
+      {
+        sanskrit: "वीत्तो यो न अपास्ते गुणवदर्शने स वै विद्वान् ।",
+        translation: "He is wise whose knowledge is not obstructed by perception of qualities."
+      },
+      {
+        sanskrit: "कामकामं च सुखदुःखं च तान्येव बिभर्ति सदा ।",
+        translation: "Desire, desire for enjoyment, pleasure and pain—these always occupy the mind."
+      },
+      {
+        sanskrit: "शून्यं च प्रथमतस्तत्र नित्यानां ग्रहणे क्षयः।",
+        translation: "Void is primary there, in the apprehension and dissolution of the eternal."
+      },
+      {
+        sanskrit: "न विचलितमात्मना तुष्टः स्थिरमतिश्चरः।",
+        translation: "Content with the self, unmoved, steady whether moving or not."
+      },
+      {
+        sanskrit: "व१४ुचते च न चेयं वा।",
+        translation: "Make or not—never wavering."
+      },
+      {
+        sanskrit: "ब्राह्मणादयो दृश्यन्ते यद्द्रष्टव्यं केवलं तत् ।",
+        translation: "From a Brahmin, nothing is to be seen; only that which is to be seen."
+      },
+      {
+        sanskrit: "किञ्चिदपानिवासान्ते प्रददाति हि कामकारणम् ।",
+        translation: "At the end of a little dwelling, he gives cause of desire by giving it."
+      },
+      {
+        sanskrit: "नरो जीवति यस्यामात्मा परमोऽधिष्ठितः ।",
+        translation: "A man lives when the supreme self is established within."
+      },
+      {
+        sanskrit: "नास्ति कर्मणामनतरः कोऽपि लोकेऽस्ति वह्न्यो ।",
+        translation: "There is no fire other than action in the world."
+      },
+      {
+        sanskrit: "उपासनेयं वीर्यवंतः सत्यं कुर्वन्ति परे ।",
+        translation: "The energetic are to be served, they speak truth to those above."
+      },
+      {
+        sanskrit: "यस्तु त्रिवर्गपरित्यागी भुक्त्वा मोक्षपरायणः ।",
+        translation: "But he who gives up the threefold desires, after experiencing, seeks liberation."
+      }
+    ];
+
+    function generateGita() {
+      const shloka = gitaShlokas[Math.floor(Math.random() * gitaShlokas.length)];
+      document.getElementById('gitaShloka').innerHTML = `
+                <p><strong>Sanskrit:</strong> ${shloka.sanskrit}</p>
+                <p><strong>Translation:</strong> ${shloka.translation}</p>
+            `;
+    }
+
+    // JAPA SECTION
+    let count = 0;
+    function incrementJapa() {
+      count++;
+      document.getElementById('japaCount').textContent = count;
+    }
+
+    function resetJapa() {
+      count = 0;
+      document.getElementById('japaCount').textContent = count;
+    }
+
+    // MANTRA REMINDER SECTION
+    let timer;
+    function setReminder() {
+      clearTimeout(timer);
+      const mantra = document.getElementById('mantraselect').value;
+      const time = parseInt(document.getElementById('reminderTime').value) * 1000;
+      document.getElementById('reminderMessage').textContent = `Reminder set for "${mantra}" in ${time / 1000} seconds.`;
+      timer = setTimeout(() => {
+        alert(`Time to chant: ${mantra}`);
+      }, time);
+    }
+
+    // QUOTE SECTION
+    const quotes = [
+      "Do your duty without expecting the results. — Bhagavad Gita",
+      "Truth alone triumphs. — Mundaka Upanishad",
+      "The soul is neither born, and nor does it die. — Bhagavad Gita",
+      "Non-violence is the highest duty. — Mahabharata",
+      "Meditation brings wisdom; lack of meditation leaves ignorance. — Bhagavad Gita",
+      "You have the right to work only but never to its fruits. — Bhagavad Gita",
+      "When meditation is mastered, the mind is unwavering like the flame of a lamp in a windless place. — Bhagavad Gita",
+      "The mind acts like an enemy for those who do not control it. — Bhagavad Gita",
+      "He who has no attachments can really love others. — Bhagavad Gita",
+      "Peace comes from within. Do not seek it without. — Buddha",
+      "Happiness is when what you think, what you say, and what you do are in harmony. — Mahatma Gandhi",
+      "A man is made by his belief. As he believes, so he is. — Bhagavad Gita",
+      "The greatest wealth is contentment. — Bhagavad Gita",
+      "Those who are motivated only by desire for the fruits of action are miserable. — Bhagavad Gita",
+      "The senses are higher than the body, the mind is higher than the senses, the intellect is higher than the mind, and the soul is higher than the intellect. — Bhagavad Gita",
+      "Work done with selfish motives brings pain. — Bhagavad Gita",
+      "By worshiping the divine within, one becomes free from all fears. — Upanishads",
+      "A person can rise through the efforts of his own mind; or draw himself down. — Bhagavad Gita",
+      "He who has conquered himself is greater than the conqueror of a thousand battles. — Bhagavad Gita",
+      "Better than a thousand hollow words is one word that brings peace. — Buddha",
+      "The soul is neither born nor does it die; it is eternal. — Bhagavad Gita",
+      "The wise see knowledge and action as one. — Bhagavad Gita",
+      "In the midst of movement and chaos, keep stillness inside of you. — Deepak Chopra",
+      "Perform all your actions as a sacrifice to the Divine. — Bhagavad Gita",
+      "True knowledge liberates, ignorance enslaves. — Upanishads",
+      "The self is not born, nor does it die. — Bhagavad Gita",
+      "Do not lose heart; everything is temporary. — Mahabharata",
+      "Do not be led by others, awaken your own mind, amass your own experience, and decide for yourself your own path. — Atharva Veda",
+      "The power of God is with you at all times; through the activities of mind, senses, breathing, and emotions; and is constantly doing all the work using you as a mere instrument. — Bhagavad Gita",
+      "A man should lift himself by his own efforts and not degrade himself. — Bhagavad Gita",
+      "Do not yield to unmanliness. — Bhagavad Gita",
+      "There is neither this world, nor the world beyond. — Upanishads",
+      "The one who sees inaction in action and action in inaction is wise among humans. — Bhagavad Gita",
+      "Detach yourself from the fruits of your actions. — Bhagavad Gita",
+      "You came empty-handed, and you will leave empty-handed. — Bhagavad Gita",
+      "When meditation deepens, the mind becomes steady and bright. — Bhagavad Gita",
+      "Let your life lightly dance on the edges of time like dew on the tip of a leaf. — Rabindranath Tagore",
+      "The wise are free from doubt and fear. — Bhagavad Gita",
+      "The soul is neither born nor destroyed; it is eternal and immutable. — Bhagavad Gita",
+      "The disciplined mind brings happiness. — Bhagavad Gita",
+      "In joy and sorrow, equanimity is Yog. — Bhagavad Gita",
+      "The mind is restless and difficult to restrain, but it is subdued by practice. — Bhagavad Gita",
+      "Fearlessness, purity of heart, self-control, and steadfastness are marks of the wise. — Bhagavad Gita",
+      "The one who has no attachments can really love others. — Bhagavad Gita",
+      "Contentment is the greatest wealth. — Bhagavad Gita",
+      "The best way to find yourself is to lose yourself in the service of others. — Mahatma Gandhi",
+      "The self-controlled soul, who moves amongst sense objects without attachment, is certainly understood to be happy. — Bhagavad Gita",
+      "There is nothing lost or wasted in this world. — Bhagavad Gita",
+      "Anxiety and fear arise from attachment. — Bhagavad Gita",
+      "The wise man lets go of all results and is focused on the action alone. — Bhagavad Gita",
+
+      "Truth alone triumphs. — Mundaka Upanishad",
+      "The soul is neither born, and nor does it die. — Bhagavad Gita",
+      "Non-violence is the highest duty. — Mahabharata",
+      "Meditation brings wisdom; lack of meditation leaves ignorance. — Bhagavad Gita",
+      "You have the right to work only but never to its fruits. — Bhagavad Gita",
+      "When meditation is mastered, the mind is unwavering like the flame of a lamp in a windless place. — Bhagavad Gita",
+      "The mind acts like an enemy for those who do not control it. — Bhagavad Gita",
+      "He who has no attachments can really love others. — Bhagavad Gita",
+      "Peace comes from within. Do not seek it without. — Buddha",
+      "Happiness is when what you think, what you say, and what you do are in harmony. — Mahatma Gandhi",
+      "A man is made by his belief. As he believes, so he is. — Bhagavad Gita",
+      "The greatest wealth is contentment. — Bhagavad Gita",
+      "Those who are motivated only by desire for the fruits of action are miserable. — Bhagavad Gita",
+      "The senses are higher than the body, the mind is higher than the senses, the intellect is higher than the mind, and the soul is higher than the intellect. — Bhagavad Gita",
+      "Work done with selfish motives brings pain. — Bhagavad Gita",
+      "By worshiping the divine within, one becomes free from all fears. — Upanishads",
+      "A person can rise through the efforts of his own mind; or draw himself down. — Bhagavad Gita",
+      "He who has conquered himself is greater than the conqueror of a thousand battles. — Bhagavad Gita",
+      "Better than a thousand hollow words is one word that brings peace. — Buddha",
+      "The soul is neither born nor does it die; it is eternal. — Bhagavad Gita",
+      "The wise see knowledge and action as one. — Bhagavad Gita",
+      "In the midst of movement and chaos, keep stillness inside of you. — Deepak Chopra",
+      "Perform all your actions as a sacrifice to the Divine. — Bhagavad Gita",
+      "True knowledge liberates, ignorance enslaves. — Upanishads",
+      "The self is not born, nor does it die. — Bhagavad Gita",
+      "Do not lose heart; everything is temporary. — Mahabharata",
+      "Do not be led by others, awaken your own mind, amass your own experience, and decide for yourself your own path. — Atharva Veda",
+      "The power of God is with you at all times; through the activities of mind, senses, breathing, and emotions; and is constantly doing all the work using you as a mere instrument. — Bhagavad Gita",
+      "A man should lift himself by his own efforts and not degrade himself. — Bhagavad Gita",
+      "Do not yield to unmanliness. — Bhagavad Gita",
+      "There is neither this world, nor the world beyond. — Upanishads",
+      "The one who sees inaction in action and action in inaction is wise among humans. — Bhagavad Gita",
+      "Detach yourself from the fruits of your actions. — Bhagavad Gita",
+      "You came empty-handed, and you will leave empty-handed. — Bhagavad Gita",
+      "When meditation deepens, the mind becomes steady and bright. — Bhagavad Gita",
+      "Let your life lightly dance on the edges of time like dew on the tip of a leaf. — Rabindranath Tagore",
+      "The wise are free from doubt and fear. — Bhagavad Gita",
+      "The soul is neither born nor destroyed; it is eternal and immutable. — Bhagavad Gita",
+      "The disciplined mind brings happiness. — Bhagavad Gita",
+      "In joy and sorrow, equanimity is Yog. — Bhagavad Gita",
+      "The mind is restless and difficult to restrain, but it is subdued by practice. — Bhagavad Gita",
+      "Fearlessness, purity of heart, self-control, and steadfastness are marks of the wise. — Bhagavad Gita",
+      "The one who has no attachments can really love others. — Bhagavad Gita",
+      "Contentment is the greatest wealth. — Bhagavad Gita",
+      "The best way to find yourself is to lose yourself in the service of others. — Mahatma Gandhi",
+      "The self-controlled soul, who moves amongst sense objects without attachment, is certainly understood to be happy. — Bhagavad Gita",
+      "There is nothing lost or wasted in this world. — Bhagavad Gita",
+      "Anxiety and fear arise from attachment. — Bhagavad Gita",
+      "The wise man lets go of all results and is focused on the action alone. — Bhagavad Gita",
+      "Lord Shiva is the destroyer of evil and the transformer. — Shiva Purana",
+      "Om Namah Shivaya, the sacred mantra of Lord Shiva. — Shiva Purana",
+      "The destruction of the ego is the beginning of wisdom. — Shiva Purana",
+      "True devotion lies in surrender to the divine will. — Bhagavad Gita",
+      "The lotus symbolizes purity and spiritual awakening. — Various Scriptures",
+      "Yog is the journey of the self, through the self, to the self. — Bhagavad Gita",
+      "One who has faith in the self can overcome any obstacle. — Ramayana",
+      "By chanting the holy names, one attains peace and liberation. — Bhagavad Gita",
+      "Grace of Lord Shiva is infinite and unconditional. — Shiva Purana",
+      "Truth is eternal, falsehood is temporary. — Upanishads",
+      "Let your mind be absorbed in the Self and the world will appear peaceful. — Bhagavad Gita",
+      "One’s own self is the best friend and the worst enemy. — Bhagavad Gita",
+      "Perform action with detachment, without craving for results. — Bhagavad Gita",
+      "Humility is the highest virtue. — Mahabharata",
+      "The divine dwells in the heart of every living being. — Upanishads",
+      "Knowledge of the Self leads to liberation. — Bhagavad Gita",
+      "Do not be disturbed by the changing world; hold onto the eternal truth. — Bhagavad Gita",
+      "The pure soul sees all beings as one. — Bhagavad Gita",
+      "The path to liberation is through selfless action. — Bhagavad Gita",
+      "Serve humanity as service to the divine. — Various Scriptures",
+      "The wisdom of the ancients shines bright like a beacon. — Various Scriptures",
+      "Desire is the root cause of suffering. — Bhagavad Gita",
+      "Practice compassion towards all living beings. — Mahabharata",
+      "The heart that loves is the seat of God. — Various Scriptures",
+      "Detachment brings peace; attachment brings pain. — Bhagavad Gita",
+      "Awaken the inner light and dispel the darkness of ignorance. — Upanishads",
+      "Let the mind be steady like a flame in a calm windless place. — Bhagavad Gita",
+      "The supreme soul is beyond birth and death. — Bhagavad Gita",
+      "Those who surrender to the divine attain eternal bliss. — Shiva Purana",
+      "Without knowledge, action is futile. — Bhagavad Gita",
+      "Realize the unity behind all diversity. — Upanishads",
+      "Be fearless in your pursuit of truth. — Bhagavad Gita",
+      "The wise man does not rejoice in success nor grieve in failure. — Bhagavad Gita",
+      "Celebrate the divine in all forms. — Various Scriptures",
+      "Yog is the balance of body, mind, and spirit. — Bhagavad Gita",
+      "Faith removes all doubts and brings clarity. — Bhagavad Gita",
+      "The power of meditation transforms the soul. — Bhagavad Gita",
+      "Love and compassion are the essence of Dharma. — Mahabharata",
+      "Self-realization is the ultimate goal. — Upanishads",
+      "Do not let anger overpower your reason. — Bhagavad Gita",
+      "Trust in the divine plan and move forward with courage. — Various Scriptures",
+      "Peace comes when the mind is free from desire. — Bhagavad Gita",
+      "True happiness is found within, not in external things. — Bhagavad Gita",
+      "Every breath is a chance to start anew. — Various Scriptures",
+      "Blessings come to those who forgive and forget. — Mahabharata",
+      "Lord Shiva is the compassionate protector of all. — Shiva Purana",
+      "The eternal truth shines beyond the veil of illusion. — Upanishads",
+      "Self-discipline is the path to freedom. — Bhagavad Gita",
+      "Seek knowledge with humility and devotion. — Various Scriptures",
+      "Be like the lotus, untouched by the dirt of the world. — Bhagavad Gita",
+      "The wise do not see distinctions in caste, creed, or color. — Bhagavad Gita",
+      "Every soul is divine and eternal. — Upanishads",
+      "Serve without expectation and be free from attachment. — Bhagavad Gita",
+      "The universe is a manifestation of divine consciousness. — Various Scriptures",
+      "Silence is the language of the soul. — Upanishads",
+      "The devotee’s heart is the temple of God. — Shiva Purana",
+      "Let go of ego and find true bliss. — Bhagavad Gita",
+      "Practice patience in adversity and humility in success. — Mahabharata",
+      "The ultimate knowledge is knowing the Self. — Upanishads",
+      "Through devotion, the soul attains liberation. — Bhagavad Gita",
+      "The divine light shines brightest in the darkest times. — Various Scriptures",
+      "Be steadfast on your spiritual path despite obstacles. — Bhagavad Gita",
+      "Balance action with contemplation. — Bhagavad Gita",
+      "Compassion is the mark of the enlightened. — Mahabharata",
+      "Transform your thoughts and you transform your world. — Various Scriptures",
+      "The breath is the bridge between body and soul. — Upanishads",
+      "Be the change you wish to see in the world. — Mahatma Gandhi",
+      "Spiritual wisdom dispels the darkness of ignorance. — Bhagavad Gita",
+      "Let love be the guiding force in your life. — Various Scriptures",
+      "The Supreme Self is the witness of all actions. — Bhagavad Gita",
+      "Silence reveals the truth within. — Upanishads",
+      "The seeker finds the divine in every moment. — Various Scriptures",
+      "All life is sacred; honor it with compassion. — Mahabharata",
+      "The eternal path lies within your own heart. — Bhagavad Gita",
+      "Truth is the foundation of all spiritual practices. — Upanishads",
+      "Renounce the fruits of action to gain true freedom. — Bhagavad Gita",
+      "The divine mother protects those who seek her with devotion. — Devi Bhagavatam",
+      "The flame of knowledge burns away all ignorance. — Various Scriptures",
+      "Yog is the harmony of the body, mind, and spirit. — Bhagavad Gita",
+      "Faith without works is dead. — Various Scriptures",
+      "Celebrate the divine presence in all beings. — Various Scriptures",
+      "Be humble and gentle; these are signs of true strength. — Mahabharata",
+      "The soul’s journey is from darkness to light. — Upanishads",
+      "Every act of kindness brings us closer to the divine. — Various Scriptures",
+      "Do not fear change; it is the path of growth. — Bhagavad Gita",
+      "Love conquers all. — Various Scriptures",
+      "Control the mind, and the world is controlled. — Bhagavad Gita",
+      "Learn from the past but live fully in the present. — Various Scriptures",
+      "The guru’s guidance lights the path to liberation. — Various Scriptures",
+      "The highest wisdom is compassion. — Mahabharata",
+      "Inner peace is the true wealth. — Bhagavad Gita",
+      "The journey of a thousand miles begins with a single step. — Various Scriptures",
+      "Where there is faith, miracles happen. — Various Scriptures",
+      "The divine dwells in every heart. — Upanishads",
+      "Practice mindfulness in all actions. — Bhagavad Gita",
+      "Let your actions be an offering to the divine. — Bhagavad Gita",
+      "Purity of thought leads to purity of action. — Various Scriptures",
+      "The universe is a reflection of the divine mind. — Upanishads",
+      "Walk the path of righteousness with courage. — Mahabharata",
+      "The mind is the creator of happiness and sorrow. — Bhagavad Gita",
+      "The lotus blooms even in muddy waters. — Various Scriptures",
+      "Seek the company of the wise and be transformed. — Various Scriptures",
+      "Patience is the key to spiritual growth. — Bhagavad Gita",
+      "The soul’s true nature is blissful and free. — Upanishads",
+      "Selfless service purifies the heart. — Mahabharata",
+      "Hold your faith strong in the face of adversity. — Various Scriptures",
+      "The dance of Shiva symbolizes the cosmic rhythm. — Shiva Purana",
+      "Detach yourself from the material world to find peace. — Bhagavad Gita",
+      "The ultimate truth transcends all human understanding. — Upanishads",
+      "Spiritual knowledge is the light that guides the soul. — Various Scriptures",
+      "Every soul is a spark of the divine flame. — Various Scriptures",
+      "The power of mantra is the power of creation. — Various Scriptures",
+      "True strength lies in surrender. — Bhagavad Gita",
+      "Live simply, so others may simply live. — Mahatma Gandhi",
+      "The path of devotion leads to liberation. — Bhagavad Gita",
+      "Blessings come to those who forgive their enemies. — Mahabharata",
+      "The eternal spirit is beyond all birth and death. — Upanishads",
+      "Chant the divine names to purify the mind. — Various Scriptures",
+      "The river of life flows towards the ocean of truth. — Various Scriptures",
+      "Practice truthfulness in thought, word, and deed. — Mahabharata",
+      "Be grateful for every moment and every breath. — Various Scriptures",
+      "Divine grace flows to those with pure hearts. — Shiva Purana",
+      "Seek to serve, not to be served. — Bhagavad Gita",
+      "The wise remain unattached amidst pleasure and pain. — Bhagavad Gita",
+      "The soul shines bright like the sun. — Upanishads",
+      "Do your best and leave the rest to God. — Bhagavad Gita",
+      "Let your heart be filled with love and compassion. — Various Scriptures",
+      "True liberation is freedom from the ego. — Bhagavad Gita",
+      "All paths lead to the same ultimate truth. — Various Scriptures",
+      "The spirit is eternal; the body is temporary. — Upanishads",
+      "Awaken the divine within you. — Various Scriptures",
+      "The sacred fire burns away all impurities. — Shiva Purana",
+      "Practice moderation in all things. — Bhagavad Gita",
+      "Faith is the bridge between ignorance and wisdom. — Various Scriptures",
+      "Live with courage and conviction. — Mahabharata",
+      "The bliss of the soul is unchanging and eternal. — Upanishads",
+      "Let your life be a prayer in motion. — Various Scriptures",
+      "The guru is the light in the darkness of ignorance. — Various Scriptures",
+      "Open your heart to the divine. — Various Scriptures",
+      "The ultimate goal is union with the supreme self. — Bhagavad Gita",
+      "Seek the truth relentlessly. — Various Scriptures",
+      "The essence of Dharma is compassion. — Mahabharata",
+      "Control your thoughts to control your destiny. — Bhagavad Gita",
+      "True devotion comes from the heart. — Shiva Purana",
+      "Be kind to all living beings. — Various Scriptures",
+      "The mind is a powerful tool; use it wisely. — Bhagavad Gita",
+      "The self is eternal and beyond all change. — Upanishads",
+      "Let go of anger and embrace forgiveness. — Mahabharata",
+      "Spiritual practice requires discipline and dedication. — Bhagavad Gita",
+      "Silence is the gateway to divine wisdom. — Various Scriptures",
+      "Live in harmony with nature and all beings. — Various Scriptures",
+      "Trust the divine timing of your life. — Bhagavad Gita",
+      "Practice humility in success and failure. — Mahabharata",
+      "The divine mother is the source of all creation. — Devi Bhagavatam",
+      "Awareness is the first step towards liberation. — Upanishads",
+      "Be the light that dispels darkness. — Various Scriptures",
+      "The soul’s journey is one of awakening and love. — Bhagavad Gita",
+      "Embrace the present moment fully. — Various Scriptures",
+      "The universe sings the song of the divine. — Various Scriptures",
+      "Let your actions be guided by dharma. — Bhagavad Gita",
+      "Seek wisdom from the ancient sages. — Various Scriptures",
+      "True peace is the absence of desire. — Bhagavad Gita",
+      "Offer your heart as a temple to the divine. — Shiva Purana",
+      "Rise above the illusion of separateness. — Upanishads",
+      "Practice loving kindness in all your interactions. — Various Scriptures",
+      "The divine presence is everywhere and in all. — Bhagavad Gita",
+      "Serve with a joyful heart. — Various Scriptures",
+      "The light of knowledge illuminates the darkest night. — Various Scriptures",
+      "Let go of the past and live in the now. — Bhagavad Gita",
+      "Honor the guru who shows the path. — Various Scriptures",
+      "Peace is the natural state of the enlightened soul. — Bhagavad Gita",
+      "Transformation begins with self-awareness. — Various Scriptures",
+      "Be gentle yet firm in your convictions. — Mahabharata",
+      "True strength comes from inner peace. — Bhagavad Gita",
+      "The divine manifests in every living being. — Shiva Purana",
+      "Practice detachment without renouncing duty. — Bhagavad Gita",
+      "Let your soul soar like the eagle. — Various Scriptures",
+      "Self-control leads to freedom. — Bhagavad Gita",
+      "The sacred syllable Om embodies the universe. — Upanishads",
+      "Compassion is the highest form of wisdom. — Mahabharata",
+      "Awaken to your divine nature. — Various Scriptures",
+      "Live with integrity and honor. — Various Scriptures",
+      "Seek the light within yourself. — Bhagavad Gita",
+      "Truth shines brighter than the sun. — Upanishads",
+      "Serve humanity as service to the divine. — Various Scriptures",
+      "Practice forgiveness and find peace. — Mahabharata",
+      "Be a beacon of hope and love. — Various Scriptures",
+      "Honor the divine in every creature. — Bhagavad Gita",
+      "The path of devotion leads to eternal bliss. — Shiva Purana",
+      "The self is the knower, the known, and the process of knowing. — Upanishads",
+      "True wisdom is beyond words. — Various Scriptures",
+      "Live simply and mindfully. — Various Scriptures",
+      "The eternal soul is untouched by birth and death. — Bhagavad Gita",
+      "Seek liberation through knowledge and devotion. — Various Scriptures",
+      "Practice gratitude every day. — Various Scriptures",
+      "Be still and know your true self. — Upanishads",
+      "Live with love and courage. — Various Scriptures",
+      "The divine spark within is your true guide. — Bhagavad Gita",
+      "Peace begins with a smile. — Various Scriptures",
+      "Offer your actions as a gift to the divine. — Bhagavad Gita",
+      "All creation is a play of divine consciousness. — Shiva Purana",
+      "Be humble, for the divine dwells in the lowly. — Various Scriptures",
+      "True happiness is unshakable. — Bhagavad Gita",
+      "Serve selflessly and be blessed. — Various Scriptures",
+      "Rise above fear and doubt. — Bhagavad Gita",
+      "The eternal truth is one, though paths differ. — Various Scriptures",
+      "Compassion and kindness are true power. — Mahabharata",
+      "Awaken your inner light and share it with the world. — Various Scriptures",
+      "Let the divine guide your every step. — Bhagavad Gita",
+      "Live with faith and hope. — Various Scriptures",
+      "The journey inward is the greatest adventure. — Upanishads",
+      "Practice patience and understanding. — Various Scriptures",
+      "The soul's nature is bliss and knowledge. — Bhagavad Gita",
+      "Let your heart be a sanctuary of peace. — Various Scriptures",
+      "Truth and love are inseparable. — Bhagavad Gita",
+      "Serve with joy and gratitude. — Various Scriptures",
+      "The light within dispels all darkness. — Shiva Purana",
+      "Remain steadfast in your spiritual path. — Bhagavad Gita",
+      "Detach from the fruits, but not the action. — Bhagavad Gita",
+      "Honor the sacredness of all life. — Various Scriptures",
+      "Be the embodiment of compassion. — Mahabharata",
+      "Seek the truth with unwavering devotion. — Bhagavad Gita",
+      "The soul transcends all limitations. — Upanishads",
+      "Offer kindness and receive blessings. — Various Scriptures",
+      "Live as if each moment is your last. — Various Scriptures",
+      "True devotion is the path to freedom. — Bhagavad Gita",
+      "The divine is the light in every heart. — Various Scriptures",
+      "Practice self-awareness daily. — Bhagavad Gita",
+      "Compassion transforms the world. — Mahabharata",
+      "The soul is eternal, infinite, and pure. — Upanishads",
+      "Let go of ego and embrace love. — Various Scriptures",
+      "Serve the divine in all beings. — Bhagavad Gita",
+      "Truth is the highest virtue. — Bhagavad Gita",
+      "The heart that loves is never empty. — Various Scriptures",
+      "Walk your path with courage and faith. — Various Scriptures",
+      "Seek the company of the wise and the good. — Mahabharata",
+      "Practice gratitude for every blessing. — Various Scriptures",
+      "Live with simplicity and contentment. — Various Scriptures",
+      "The self is the eternal witness. — Upanishads",
+      "Offer your life as a service to the divine. — Bhagavad Gita",
+      "Be kind, humble, and generous. — Various Scriptures",
+      "The journey of the soul is infinite. — Various Scriptures",
+      "True peace comes from within. — Bhagavad Gita",
+      "The divine is in the heart of all beings. — Shiva Purana",
+      "Awaken to your highest self. — Various Scriptures",
+      "Serve with an open heart. — Bhagavad Gita",
+      "Let your light shine bright. — Various Scriptures",
+      "Faith and devotion are the keys to liberation. — Bhagavad Gita",
+      "Live with honor and integrity. — Various Scriptures",
+      "The soul’s essence is pure love. — Upanishads",
+      "Be the change you want to see in the world. — Various Scriptures"
+    ];
+
+    function generateQuote() {
+      const quote = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById('dailyQuote').textContent = quote;
+    }
+
+    // VIRTUAL TEMPLE SECTION
+    function playBell() {
+      document.getElementById("myAudio").play();
+    }
+
+    function playShankha() {
+      document.getElementById("maudio").play();
+    }
+
+    function loadImage(event, id) {
+      const img = document.getElementById(id);
+      img.src = URL.createObjectURL(event.target.files[0]);
+      img.style.display = 'block';
+    }
+
+    // INITIAL SETUP
+    showSection('home');
+    generateQuote();
+    generateGita();
+    updateAarti();
+
+
+
+
+  </script>
+<script>
+
+
+
+
+
+
+  
+
+        document.getElementById('incenseButton').addEventListener('click', function () {
+            const smokeContainer = document.getElementById('smokeContainer');
+            const sticks = document.querySelectorAll('.incense-stick');
+
+            // Clear previous smoke
+            smokeContainer.innerHTML = '';
+
+            // Create smoke for each stick
+            sticks.forEach((stick, stickIndex) => {
+                const stickRect = stick.getBoundingClientRect();
+                const stickCenter = stickRect.left + stickRect.width / 2;
+
+                for (let i = 0; i < 20; i++) { // 20 smoke trails per stick
+                    setTimeout(() => {
+                        const smoke = document.createElement('div');
+                        smoke.classList.add('smoke');
+
+                        // Position at stick center
+                        smoke.style.left = `${stickCenter}px`;
+
+                        // Randomization
+                        const leftOffset = (Math.random() * 40 - 20);
+                        const duration = 6 + Math.random() * 4;
+                        const rotation = Math.random() * 10 - 5;
+                        const startScale = 0.7 + Math.random() * 0.3;
+
+                        smoke.style.width = `${5 + Math.random() * 6}px`;
+                        smoke.style.height = `${100 + Math.random() * 80}px`;
+                        smoke.style.animationDuration = `${duration}s`;
+                        smoke.style.animationDelay = `${i * 0.15 + stickIndex * 0.3}s`;
+                        smoke.style.filter = `blur(${8 + Math.random() * 6}px)`;
+                        smoke.style.left = `calc(${stickCenter}px + ${leftOffset}px)`;
+
+                        // Every 5th smoke is thicker
+                        if (i % 5 === 0) {
+                            smoke.style.width = `${10 + Math.random() * 8}px`;
+                            smoke.style.filter = `blur(${12 + Math.random() * 8}px)`;
+                        }
+
+                        smokeContainer.appendChild(smoke);
+
+                        // Remove after animation
+                        setTimeout(() => {
+                            if (smoke.parentNode) smoke.remove();
+                        }, duration * 1000);
+
+                    }, i * 150 + stickIndex * 300); // Stagger between sticks
+                }
+            });
+        });
+
+        document.getElementById('incenseButton').addEventListener('click', function () {
+            const smokeContainer = document.getElementById('smokeContainer');
+            const sticks = document.querySelectorAll('.incense-stick');
+            const tips = document.querySelectorAll('.incense-tip');
+
+            // Clear previous smoke
+            smokeContainer.innerHTML = '';
+
+            // Activate glowing tips
+            tips.forEach(tip => {
+                tip.classList.add('glowing');
+            });
+
+            // Create smoke for each stick
+            sticks.forEach((stick, stickIndex) => {
+                // Calculate tip position based on angle
+                const angle = parseFloat(stick.style.transform.match(/rotate\(([^)]+)deg\)/)[1]);
+                const radians = angle * (Math.PI / 180);
+                const tipX = Math.sin(radians) * 180;
+                const tipY = -Math.cos(radians) * 180;
+
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        const smoke = document.createElement('div');
+                        smoke.classList.add('smoke');
+
+                        // Position at stick tip
+                        smoke.style.left = `calc(50% + ${tipX}px)`;
+                        smoke.style.bottom = `calc(10% + ${tipY}px)`;
+
+                        // Rest of smoke creation code...
+
+                    }, i * 150 + stickIndex * 300);
+                }
+            });
+
+            // Turn off glowing after smoke duration (8 seconds)
+            setTimeout(() => {
+                tips.forEach(tip => {
+                    tip.classList.remove('glowing');
+                });
+            }, 8000);
+        });
+
+</script>
+</body>
+
+</html>
