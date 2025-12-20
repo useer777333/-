@@ -1,4 +1,6 @@
 Bhakti Marga — The Path of Devotion
+
+
 bhaktimarga3.netlify.app
 Bhakti Marga is a spiritual web app that guides users on the devotional path (the path from mind to heart). It offers daily tools and resources to support your spiritual practice, including:
 
